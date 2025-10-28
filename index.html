@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Gestão de Estoque</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Gestão de Estoque</h1>
+    <div id="menu">
+        <button onclick="showAddProductForm()">Adicionar Produto</button>
+        <button onclick="listProducts()">Listar Produtos</button>
+        <button onclick="showInventory()">Inventário</button>
+        <button onclick="generateReport()">Gerar Relatório</button>
+    </div>
+    <div id="form-container" style="display: none;">
+        <h2>Adicionar Produto</h2>
+        <form id="productForm">
+            <input type="text" id="productName" placeholder="Nome do produto" required>
+            <input type="number" id="productQuantity" placeholder="Quantidade" required>
+            <input type="text" id="productUnit" placeholder="Unidade de Medida" required>
+            <select id="productSource" required>
+                <option value="" disabled selected>Fonte de Aquisição</option>
+                <option value="PMSC">PMSC</option>
+                <option value="Prefeitura">Prefeitura</option>
+            </select>
+            <textarea id="productDescription" placeholder="Descrição"></textarea>
+            <input type="file" id="productImage" accept="image/*">
+            <button type="submit">Adicionar</button>
+        </form>
+    </div>
+    <div id="productList"></div>
+    <script src="main.js"></script>
+</body>
+</html>
